@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caja de Herramientas del Pensamiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #101a2e;
+    --navy-2: #1c2a46;
+    --paper: #e9dfc6;
+    --paper-2: #f4eeda;
+    --amber: #d98e2b;
+    --teal: #3f7a6e;
+    --ink: #1c140c;
+    --line: rgba(233,223,198,0.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper-2);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    margin:0;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit;}
+  img{max-width:100%;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      linear-gradient(180deg, rgba(16,26,46,0.97), rgba(16,26,46,0.99)),
+      repeating-linear-gradient(0deg, transparent, transparent 38px, var(--line) 38px, var(--line) 39px),
+      repeating-linear-gradient(90deg, transparent, transparent 38px, var(--line) 38px, var(--line) 39px);
+    color:var(--paper-2);
+    padding:5.5rem 1.5rem 4rem;
+    text-align:center;
+  }
+  .hero .kicker{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--amber);
+    letter-spacing:0.18em;
+    font-size:0.78rem;
+    text-transform:uppercase;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem, 6vw, 4.2rem);
+    margin:0.8rem auto 1rem;
+    max-width:16ch;
+    line-height:1.02;
+  }
+  .hero h1 span{color:var(--amber);}
+  .hero p.lead{
+    max-width:640px;
+    margin:0 auto;
+    color:#cdd6e6;
+    font-size:1.08rem;
+  }
+  .hero .meta{
+    margin-top:2.5rem;
+    display:inline-flex;
+    flex-wrap:wrap;
+    gap:0.6rem;
+    justify-content:center;
+  }
+  .hero .meta span{
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:0.4rem 0.95rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    color:#a9b6cc;
+  }
+  .hero .meta strong{color:var(--paper-2); font-weight:600;}
+
+  /* ---------- PEGBOARD NAV ---------- */
+  .pegnav{
+    position:sticky; top:0; z-index:20;
+    background:var(--navy);
+    background-image: radial-gradient(circle, rgba(233,223,198,0.10) 1.3px, transparent 1.3px);
+    background-size:16px 16px;
+    border-bottom:1px solid var(--line);
+    overflow-x:auto;
+    white-space:nowrap;
+    padding:0.7rem 1rem;
+  }
+  .pegnav a{
+    display:inline-flex;
+    align-items:center;
+    gap:0.4rem;
+    text-decoration:none;
+    color:var(--paper-2);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    font-weight:700;
+    background:var(--navy-2);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:0.42rem 0.9rem 0.42rem 0.55rem;
+    margin-right:0.5rem;
+  }
+  .pegnav a:hover, .pegnav a:focus-visible{background:var(--amber); color:var(--navy); outline:none;}
+  .pegnav a .dot{width:6px; height:6px; border-radius:50%; background:var(--amber); display:inline-block;}
+  .pegnav a:hover .dot, .pegnav a:focus-visible .dot{background:var(--navy);}
+
+  /* ---------- INTRO ---------- */
+  .intro{
+    max-width:780px;
+    margin:3.2rem auto 1rem;
+    padding:0 1.5rem;
+  }
+  .intro h2{font-size:1.5rem; margin-bottom:0.9rem;}
+  .intro p{color:#3a2f22;}
+  .intro .callout{
+    margin-top:1.4rem;
+    background:var(--paper);
+    border-left:4px solid var(--teal);
+    padding:1rem 1.3rem;
+    font-size:0.95rem;
+    border-radius:0 8px 8px 0;
+  }
+
+  /* ---------- TOOLS GRID / SECTIONS ---------- */
+  .tools{
+    max-width:900px;
+    margin:2.5rem auto 4rem;
+    padding:0 1.5rem;
+    display:flex;
+    flex-direction:column;
+    gap:3.2rem;
+  }
+  .tool{scroll-margin-top:5rem;}
+
+  .tag{
+    position:relative;
+    background:var(--paper);
+    border-radius:10px;
+    padding:2rem 2rem 1.6rem;
+    box-shadow:0 14px 30px -18px rgba(16,26,46,0.55);
+    border:1px solid rgba(28,20,12,0.08);
+  }
+  .tag::before{
+    /* punched hole */
+    content:"";
+    position:absolute;
+    top:1.15rem; left:1.15rem;
+    width:18px; height:18px;
+    border-radius:50%;
+    background:var(--paper-2);
+    border:3px solid var(--navy-2);
+  }
+  .tag-head{
+    display:flex;
+    align-items:baseline;
+    gap:0.9rem;
+    margin-left:2.6rem;
+    flex-wrap:wrap;
+    padding-bottom:1.1rem;
+    border-bottom:2px dashed rgba(28,20,12,0.18);
+  }
+  .badge{
+    background:var(--navy);
+    color:var(--amber);
+    font-size:0.85rem;
+    font-weight:700;
+    padding:0.32rem 0.65rem;
+    border-radius:6px;
+    letter-spacing:0.04em;
+  }
+  .tag-head h2{
+    font-size:clamp(1.25rem, 3vw, 1.7rem);
+    color:var(--navy);
+  }
+
+  /* tabs */
+  .tabs{margin-top:1.2rem;}
+  .tabs input{position:absolute; opacity:0; pointer-events:none;}
+  .tab-labels{
+    display:flex;
+    gap:0.4rem;
+    flex-wrap:wrap;
+    margin-bottom:1rem;
+  }
+  .tab-labels label{
+    cursor:pointer;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    font-weight:700;
+    padding:0.5rem 0.9rem;
+    border-radius:7px 7px 0 0;
+    background:rgba(28,20,12,0.06);
+    color:#5c4c34;
+    border:1px solid transparent;
+    transition:background .15s ease, color .15s ease;
+  }
+  .tabs input:nth-of-type(1):checked ~ .tab-labels label:nth-of-type(1),
+  .tabs input:nth-of-type(2):checked ~ .tab-labels label:nth-of-type(2),
+  .tabs input:nth-of-type(3):checked ~ .tab-labels label:nth-of-type(3){
+    background:var(--navy);
+    color:var(--paper-2);
+  }
+  .tabs input:focus-visible ~ .tab-labels label{outline:2px solid var(--teal);}
+  .panels{
+    background:var(--paper-2);
+    border-radius:0 8px 8px 8px;
+    padding:1.3rem 1.4rem;
+    min-height:8rem;
+  }
+  .panel{display:none; animation:fade .2s ease;}
+  .tabs input:nth-of-type(1):checked ~ .panels .panel:nth-of-type(1),
+  .tabs input:nth-of-type(2):checked ~ .panels .panel:nth-of-type(2),
+  .tabs input:nth-of-type(3):checked ~ .panels .panel:nth-of-type(3){display:block;}
+  @keyframes fade{from{opacity:0;} to{opacity:1;}}
+
+  .panel h3{font-size:0.75rem; color:var(--teal); letter-spacing:0.1em; margin-bottom:0.55rem;}
+  .panel p{margin:0; color:#2a2113;}
+  .panel ul{margin:0; padding-left:1.15rem; color:#2a2113;}
+  .panel li{margin-bottom:0.45rem;}
+  .panel.ej{border-left:3px solid var(--amber); padding-left:0.9rem;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .panel{animation:none;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--navy);
+    color:#a9b6cc;
+    padding:3rem 1.5rem 2.5rem;
+    text-align:center;
+    font-size:0.9rem;
+  }
+  footer .team{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--paper-2);
+    margin-top:0.6rem;
+    font-size:0.85rem;
+  }
+  footer .amber{color:var(--amber);}
+
+  @media (max-width:640px){
+    .tag{padding:1.5rem 1.2rem 1.3rem;}
+    .tag-head{margin-left:2.1rem;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">Desarrollo Humano del Pensamiento — Proyecto interdisciplinario</div>
+  <h1>Caja de <span>Herramientas</span> del Pensamiento</h1>
+  <p class="lead">Siete operaciones mentales para mirar un problema desde todos los ángulos antes de decidir. Guía práctica para estudiantes y docentes de Bachillerato.</p>
+  <div class="meta">
+    <span>Curso: <strong>[3ero de Bachillerato]</strong></span>
+    <span>Docente: <strong>[Nombre de la profesora]</strong></span>
+    <span>Equipo: <strong>[Integrante 1, Integrante 2, Integrante 3]</strong></span>
+  </div>
+</header>
+
+<nav class="pegnav" aria-label="Navegación entre herramientas">
+  <a href="#pni"><span class="dot"></span>PNI</a>
+  <a href="#cv"><span class="dot"></span>CV</a>
+  <a href="#cc"><span class="dot"></span>CC</a>
+  <a href="#cop"><span class="dot"></span>COP</a>
+  <a href="#cap"><span class="dot"></span>CAP</a>
+  <a href="#cp"><span class="dot"></span>CP</a>
+  <a href="#cpv"><span class="dot"></span>CPV</a>
+</nav>
+
+<section class="intro">
+  <h2>¿Qué son estas herramientas?</h2>
+  <p>Las operaciones del pensamiento son técnicas creadas dentro del programa CoRT de Edward de Bono para pensar de forma <strong>estructurada</strong> en vez de reactiva. En lugar de decidir por impulso o quedarnos con la primera idea, cada herramienta obliga a la mente a recorrer un camino distinto antes de opinar: mirar los pros y los contras, listar los factores en juego, proyectar consecuencias, definir metas, generar alternativas, ordenar prioridades o ponerse en el lugar del otro.</p>
+  <div class="callout">Usa el menú superior para saltar directamente a cada herramienta. Dentro de cada ficha, cambia entre <strong>Definición</strong>, <strong>Características</strong> y <strong>Ejercicio</strong> para explorar el contenido.</div>
+</section>
+
+<main class="tools">
+
+  <!-- PNI -->
+  <article class="tool" id="pni">
+    <div class="tag">
+      <div class="tag-head">
+        <span class="badge mono">PNI</span>
+        <h2>Positivo, Negativo e Interrogante</h2>
+      </div>
+      <div class="tabs">
+        <input type="radio" name="tabs-pni" id="pni-1" checked>
+        <input type="radio" name="tabs-pni" id="pni-2">
+        <input type="radio" name="tabs-pni" id="pni-3">
+        <div class="tab-labels">
+          <label for="pni-1">Definición</label>
+          <label for="pni-2">Características</label>
+          <label for="pni-3">Ejercicio</label>
+        </div>
+        <div class="panels">
+          <div class="panel">
+            <h3>SIGNIFICADO</h3>
+            <p>Técnica que consiste en examinar una idea o propuesta desde tres columnas antes de tomar una postura: lo <strong>positivo</strong> (ventajas), lo <strong>negativo</strong> (desventajas) y lo <strong>interrogante</strong> (lo que resulta curioso o merece más reflexión, sin ser necesariamente bueno ni malo).</p>
+          </div>
+          <div class="panel">
+            <h3>CLAVES</h3>
+            <ul>
+              <li>Obliga a mirar una idea desde más de un ángulo antes de aceptarla o rechazarla.</li>
+              <li>Evita quedarse con la primera reacción emocional.</li>
+              <li>La columna "Interrogante" recoge dudas o ideas curiosas que no son buenas ni malas, solo dignas de análisis.</li>
+              <li>Es muy útil en debates y decisiones grupales.</li>
+              <li>Se puede aplicar en pocos minutos, sin materiales especiales.</li>
+            </ul>
+          </div>
+          <div class="panel ej">
+            <h3>APLICA</h3>
+            <p>La directiva del colegio propone eliminar el uso del celular durante todo el horario de clases, incluidos los recreos. En equipo, construyan una tabla PNI con al menos tres ideas por columna. Al final, discutan: ¿la postura del grupo cambió después de usar el PNI? ¿Por qué?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CV -->
+  <article class="tool" id="cv">
+    <div class="tag">
+      <div class="tag-head">
+        <span class="badge mono">CV</span>
+        <h2>Considere Variables</h2>
+      </div>
+      <div class="tabs">
+        <input type="radio" name="tabs-cv" id="cv-1" checked>
+        <input type="radio" name="tabs-cv" id="cv-2">
+        <input type="radio" name="tabs-cv" id="cv-3">
+        <div class="tab-labels">
+          <label for="cv-1">Definición</label>
+          <label for="cv-2">Características</label>
+          <label for="cv-3">Ejercicio</label>
+        </div>
+        <div class="panels">
+          <div class="panel">
+            <h3>SIGNIFICADO</h3>
+            <p>Consiste en identificar de manera sistemática todos los factores, personas y condiciones que influyen en una situación —o que se ven afectados por ella— antes de analizarla o tomar una decisión.</p>
+          </div>
+          <div class="panel">
+            <h3>CLAVES</h3>
+            <ul>
+              <li>Amplía la mirada más allá de lo evidente.</li>
+              <li>Reduce el riesgo de decidir sin conocer toda la información.</li>
+              <li>Incluye variables personales (internas) y del entorno (externas).</li>
+              <li>Funciona como paso previo a herramientas como CC o CAP.</li>
+              <li>Se organiza fácilmente como una lista o un mapa de ideas.</li>
+            </ul>
+          </div>
+          <div class="panel ej">
+            <h3>APLICA</h3>
+            <p>Debes elegir la especialización o la carrera universitaria que estudiarás. En equipo, enumeren al menos ocho variables que deberían considerar (vocación, mercado laboral, costo, ubicación, duración, habilidades propias, opinión familiar, etc.) y clasifíquenlas en "variables personales" y "variables externas".</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CC -->
+  <article class="tool" id="cc">
+    <div class="tag">
+      <div class="tag-head">
+        <span class="badge mono">CC</span>
+        <h2>Considere Consecuencias</h2>
+      </div>
+      <div class="tabs">
+        <input type="radio" name="tabs-cc" id="cc-1" checked>
+        <input type="radio" name="tabs-cc" id="cc-2">
+        <input type="radio" name="tabs-cc" id="cc-3">
+        <div class="tab-labels">
+          <label for="cc-1">Definición</label>
+          <label for="cc-2">Características</label>
+          <label for="cc-3">Ejercicio</label>
+        </div>
+        <div class="panels">
+          <div class="panel">
+            <h3>SIGNIFICADO</h3>
+            <p>Consiste en proyectar los efectos que una decisión o acción puede generar en distintos momentos: a corto plazo (inmediato), a mediano plazo (semanas o meses) y a largo plazo (años), para evaluar si vale la pena actuar de esa manera.</p>
+          </div>
+          <div class="panel">
+            <h3>CLAVES</h3>
+            <ul>
+              <li>Combate la impulsividad y las decisiones basadas solo en el presente.</li>
+              <li>Organiza el análisis en al menos tres líneas de tiempo.</li>
+              <li>Ayuda a anticipar consecuencias positivas y negativas.</li>
+              <li>Es clave en decisiones éticas, académicas y financieras.</li>
+              <li>Se aplica tanto a decisiones personales como colectivas.</li>
+            </ul>
+          </div>
+          <div class="panel ej">
+            <h3>APLICA</h3>
+            <p>Un estudiante de tercero de Bachillerato considera copiarse en el examen final que definirá si aprueba el año. En equipo, completen una línea de tiempo con las consecuencias a corto plazo (ese mismo día), mediano plazo (ese semestre) y largo plazo (los próximos años) de esa decisión.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- COP -->
+  <article class="tool" id="cop">
+    <div class="tag">
+      <div class="tag-head">
+        <span class="badge mono">COP</span>
+        <h2>Considere Objetivos o Propósitos</h2>
+      </div>
+      <div class="tabs">
+        <input type="radio" name="tabs-cop" id="cop-1" checked>
+        <input type="radio" name="tabs-cop" id="cop-2">
+        <input type="radio" name="tabs-cop" id="cop-3">
+        <div class="tab-labels">
+          <label for="cop-1">Definición</label>
+          <label for="cop-2">Características</label>
+          <label for="cop-3">Ejercicio</label>
+        </div>
+        <div class="panels">
+          <div class="panel">
+            <h3>SIGNIFICADO</h3>
+            <p>Invita a preguntarse con claridad qué se quiere lograr realmente antes de actuar, definiendo la meta de forma concreta para que las decisiones posteriores tengan una dirección clara.</p>
+          </div>
+          <div class="panel">
+            <h3>CLAVES</h3>
+            <ul>
+              <li>Responde a la pregunta "¿Para qué estoy haciendo esto?".</li>
+              <li>Evita el esfuerzo desperdiciado en acciones sin rumbo claro.</li>
+              <li>Distingue entre objetivos propios y objetivos impuestos por otros.</li>
+              <li>Funciona como brújula para evaluar si una acción acerca a la meta.</li>
+              <li>Se recomienda formular el objetivo en una frase breve y medible.</li>
+            </ul>
+          </div>
+          <div class="panel ej">
+            <h3>APLICA</h3>
+            <p>Un grupo de estudio se organiza para prepararse para el examen de admisión a la universidad. Antes de armar el cronograma, cada integrante debe escribir en una sola frase cuál es su verdadero objetivo. Comparen los objetivos del equipo y decidan cómo debe adaptarse el plan de estudio a esos propósitos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CAP -->
+  <article class="tool" id="cap">
+    <div class="tag">
+      <div class="tag-head">
+        <span class="badge mono">CAP</span>
+        <h2>Considere Alternativas o Posibilidades</h2>
+      </div>
+      <div class="tabs">
+        <input type="radio" name="tabs-cap" id="cap-1" checked>
+        <input type="radio" name="tabs-cap" id="cap-2">
+        <input type="radio" name="tabs-cap" id="cap-3">
+        <div class="tab-labels">
+          <label for="cap-1">Definición</label>
+          <label for="cap-2">Características</label>
+          <label for="cap-3">Ejercicio</label>
+        </div>
+        <div class="panels">
+          <div class="panel">
+            <h3>SIGNIFICADO</h3>
+            <p>Consiste en generar de manera creativa varias opciones o caminos posibles para resolver una situación, evitando quedarse solo con la primera o la más obvia solución.</p>
+          </div>
+          <div class="panel">
+            <h3>CLAVES</h3>
+            <ul>
+              <li>Fomenta el pensamiento divergente y la creatividad.</li>
+              <li>Se recomienda generar entre tres y cinco alternativas antes de elegir.</li>
+              <li>Ninguna idea se descarta durante la fase de generación.</li>
+              <li>Ayuda a salir de soluciones automáticas o repetidas.</li>
+              <li>Prepara el terreno para aplicar después la técnica Considere Prioridades.</li>
+            </ul>
+          </div>
+          <div class="panel ej">
+            <h3>APLICA</h3>
+            <p>Un grupo de amigos quiere reunir fondos para el viaje de fin de curso, pero nadie tiene un trabajo formal. En equipo, generen al menos cinco alternativas distintas (más allá de "pedir dinero a los padres") para recaudar el dinero necesario, sin evaluarlas todavía.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CP -->
+  <article class="tool" id="cp">
+    <div class="tag">
+      <div class="tag-head">
+        <span class="badge mono">CP</span>
+        <h2>Considere Prioridades</h2>
+      </div>
+      <div class="tabs">
+        <input type="radio" name="tabs-cp" id="cp-1" checked>
+        <input type="radio" name="tabs-cp" id="cp-2">
+        <input type="radio" name="tabs-cp" id="cp-3">
+        <div class="tab-labels">
+          <label for="cp-1">Definición</label>
+          <label for="cp-2">Características</label>
+          <label for="cp-3">Ejercicio</label>
+        </div>
+        <div class="panels">
+          <div class="panel">
+            <h3>SIGNIFICADO</h3>
+            <p>Permite ordenar un conjunto de opciones, ideas o tareas según su importancia o urgencia, con el fin de decidir por cuál empezar o cuál merece más recursos y atención.</p>
+          </div>
+          <div class="panel">
+            <h3>CLAVES</h3>
+            <ul>
+              <li>Requiere haber generado antes varias opciones (frecuentemente con CAP).</li>
+              <li>Utiliza criterios claros para comparar: importancia, urgencia, impacto, viabilidad.</li>
+              <li>Ayuda a evitar la parálisis por exceso de opciones.</li>
+              <li>Se representa fácilmente con listas numeradas o tablas.</li>
+              <li>Es esencial en la gestión del tiempo y de proyectos.</li>
+            </ul>
+          </div>
+          <div class="panel ej">
+            <h3>APLICA</h3>
+            <p>Retomen las cinco alternativas para recaudar fondos del ejercicio de CAP. Ahora ordénenlas del 1 al 5 según dos criterios: facilidad de realizar y cantidad de dinero que podrían generar. Definan cuál alternativa elegiría el equipo y por qué.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CPV -->
+  <article class="tool" id="cpv">
+    <div class="tag">
+      <div class="tag-head">
+        <span class="badge mono">CPV</span>
+        <h2>Considere Puntos de Vista</h2>
+      </div>
+      <div class="tabs">
+        <input type="radio" name="tabs-cpv" id="cpv-1" checked>
+        <input type="radio" name="tabs-cpv" id="cpv-2">
+        <input type="radio" name="tabs-cpv" id="cpv-3">
+        <div class="tab-labels">
+          <label for="cpv-1">Definición</label>
+          <label for="cpv-2">Características</label>
+          <label for="cpv-3">Ejercicio</label>
+        </div>
+        <div class="panels">
+          <div class="panel">
+            <h3>SIGNIFICADO</h3>
+            <p>Consiste en analizar una situación poniéndose conscientemente en el lugar de las otras personas involucradas, para comprender sus intereses, emociones y razones antes de emitir un juicio o tomar una decisión que las afecte.</p>
+          </div>
+          <div class="panel">
+            <h3>CLAVES</h3>
+            <ul>
+              <li>Desarrolla la empatía y la escucha activa.</li>
+              <li>Ayuda a anticipar objeciones o reacciones de otras personas.</li>
+              <li>Reduce conflictos al comprender intereses distintos a los propios.</li>
+              <li>Es clave en negociaciones, trabajo en equipo y resolución de conflictos.</li>
+              <li>Requiere identificar a todas las personas afectadas, no solo a las más visibles.</li>
+            </ul>
+          </div>
+          <div class="panel ej">
+            <h3>APLICA</h3>
+            <p>En el colegio se debate si se debe permitir el uso de audífonos durante las horas de estudio libre. En equipo, identifiquen al menos cuatro puntos de vista distintos (estudiante, docente, padre de familia, autoridad del colegio) y escriban un argumento breve desde la perspectiva de cada uno.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  <div>Proyecto interdisciplinario · Desarrollo Humano del Pensamiento</div>
+  <div class="team">Elaborado por: <span class="amber">[Integrante 1] · [Integrante 2] · [Integrante 3]</span></div>
+</footer>
+
+</body>
+</html>
